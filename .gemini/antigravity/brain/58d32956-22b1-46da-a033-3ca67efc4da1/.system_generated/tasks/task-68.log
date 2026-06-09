@@ -1,6 +1,0 @@
-Successfully scheduled one-shot timer.
-Expected to fire at: 2026-06-03T21:04:06+05:30
-Prompt: Check portable Node.js setup progress
-
-[2026-06-03T21:04:01+05:30] Still waiting. Remaining time: 5s
-[2026-06-03T21:04:06+05:30] Timer fired.

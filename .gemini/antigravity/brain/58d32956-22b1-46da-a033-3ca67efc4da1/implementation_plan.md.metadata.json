@@ -1,6 +1,0 @@
-{
-  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
-  "summary":  "Implementation plan for Smart Shopper, a premium AI-powered shopping companion web application with a FastAPI + SQLite backend and React + Vite + TailwindCSS + Framer Motion frontend. Details architectural layout, database schemas, page visual designs, and verification plans.",
-  "updatedAt":  "2026-06-03T15:22:28.765096900Z",
-  "requestFeedback":  true
-}

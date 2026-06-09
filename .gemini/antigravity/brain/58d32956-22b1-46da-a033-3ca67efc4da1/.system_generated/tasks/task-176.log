@@ -1,5 +1,0 @@
-C:\Users\Anujith\.gemini\antigravity\scratch\smart-shopper\backend\seed_db.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  created_at=datetime.utcnow() - timedelta(days=12)
-C:\Users\Anujith\.gemini\antigravity\scratch\smart-shopper\backend\seed_db.py:63: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  created_at=datetime.utcnow() - timedelta(days=6)
-Database successfully seeded with demo history.

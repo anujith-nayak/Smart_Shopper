@@ -1,6 +1,0 @@
-Successfully scheduled one-shot timer.
-Expected to fire at: 2026-06-03T20:59:36+05:30
-Prompt: Check Node.js installation progress
-
-[2026-06-03T20:59:31+05:30] Still waiting. Remaining time: 5s
-[2026-06-03T20:59:36+05:30] Timer fired.
