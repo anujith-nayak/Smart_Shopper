@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary":  "Walkthrough of Smart Shopper, detailing the backend FastAPI setup, SQLite tables, price logic, and React + Vite + TailwindCSS build. Includes instructions on launching backend/frontend servers.",
+  "updatedAt":  "2026-06-03T16:28:42.694196Z"
+}

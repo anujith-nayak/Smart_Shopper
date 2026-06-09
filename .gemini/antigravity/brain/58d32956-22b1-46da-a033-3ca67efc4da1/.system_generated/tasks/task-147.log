@@ -1,0 +1,6 @@
+Successfully scheduled one-shot timer.
+Expected to fire at: 2026-06-03T21:32:58+05:30
+Prompt: Check pip install status
+
+[2026-06-03T21:32:53+05:30] Still waiting. Remaining time: 5s
+[2026-06-03T21:32:58+05:30] Timer fired.

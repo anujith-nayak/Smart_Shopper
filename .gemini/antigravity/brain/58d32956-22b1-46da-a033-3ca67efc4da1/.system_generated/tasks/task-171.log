@@ -1,0 +1,9 @@
+Program 'python.exe' failed to run: The file cannot be accessed by the systemAt line:1 char:1
++ python C:\Users\Anujith\.gemini\antigravity\scratch\smart-shopper\bac ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+At line:1 char:1
++ python C:\Users\Anujith\.gemini\antigravity\scratch\smart-shopper\bac ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

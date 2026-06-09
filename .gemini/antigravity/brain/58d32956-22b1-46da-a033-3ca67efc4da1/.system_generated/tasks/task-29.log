@@ -1,0 +1,25 @@
+Cannot find drive. A drive with the name 'Microsoft.PowerShell.Core\FileSystem' does not exist.
+At line:1 char:1
++ where.exe node; where.exe python; $env:PATH -split ';'
++ ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Microsoft.PowerShell.Core\FileSystem:String) [], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound
+ 
+Cannot find drive. A drive with the name 'Microsoft.PowerShell.Core\FileSystem' does not exist.
+At line:1 char:17
++ where.exe node; where.exe python; $env:PATH -split ';'
++                 ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Microsoft.PowerShell.Core\FileSystem:String) [], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound
+ 
+C:/Users/Anujith/.gemini/antigravity/bin
+C:\Users\Anujith\AppData\Roaming\Antigravity\bin
+C:\Windows\system32
+C:\Windows
+C:\Windows\System32\Wbem
+C:\Windows\System32\WindowsPowerShell\v1.0\
+C:\Windows\System32\OpenSSH\
+C:\Program Files\Git\cmd
+C:\Users\Anujith\AppData\Local\Microsoft\WindowsApps
+C:\Users\Anujith\AppData\Local\Programs\Microsoft VS Code\bin
+C:\Users\Anujith\AppData\Local\Python\bin
