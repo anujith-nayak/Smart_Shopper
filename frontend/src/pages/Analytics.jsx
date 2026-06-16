@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, TrendingUp, BarChart3, PieChart, ShieldAlert, Award, Calendar, Loader2 } from 'lucide-react';
+import { API } from '../api';
 
 export default function Analytics() {
   const [stats, setStats] = useState(null);
@@ -11,12 +12,10 @@ export default function Analytics() {
 
   const fetchAnalytics = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/analytics/dashboard');
-      const data = await response.json();
+      const data = await API.getDashboardStats();
       setStats(data);
     } catch (error) {
       console.error("Error fetching analytics:", error);
-      // Fallback data
       setStats({
         total_sessions: 2,
         total_spent: 2290.0,
@@ -57,7 +56,6 @@ export default function Analytics() {
     );
   }
 
-  // Graph math for SVG Savings Area Graph
   const width = 500;
   const height = 180;
   const padding = 30;
@@ -66,8 +64,7 @@ export default function Analytics() {
 
   const points = stats.savings_trends;
   const maxSavings = Math.max(...points.map(p => p.savings), 100);
-  
-  // Calculate SVG line path points
+
   const pointsCoords = points.map((p, idx) => {
     const x = padding + (idx / (points.length - 1 || 1)) * chartWidth;
     const y = height - padding - (p.savings / maxSavings) * chartHeight;
@@ -78,22 +75,18 @@ export default function Analytics() {
     return idx === 0 ? `M ${p.x} ${p.y}` : `${pathStr} L ${p.x} ${p.y}`;
   }, "");
 
-  const areaPath = pointsCoords.length > 0 
-    ? `${linePath} L ${pointsCoords[pointsCoords.length-1].x} ${height - padding} L ${pointsCoords[0].x} ${height - padding} Z` 
+  const areaPath = pointsCoords.length > 0
+    ? `${linePath} L ${pointsCoords[pointsCoords.length-1].x} ${height - padding} L ${pointsCoords[0].x} ${height - padding} Z`
     : "";
 
   return (
     <div className="space-y-8 pb-12 select-none">
-      {/* Title */}
       <div>
         <h2 className="text-3xl font-extrabold text-white tracking-tight">AI Insights & Analytics</h2>
         <p className="text-slate-400 text-sm mt-0.5">Explore historic spending breakdowns, impulse behaviors, and savings efficiency charts.</p>
       </div>
 
-      {/* Analytics Scoreboard Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        {/* Budget Accuracy */}
         <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <span className="text-xs text-slate-400">Budget Accuracy Score</span>
@@ -104,7 +97,6 @@ export default function Analytics() {
           </p>
         </div>
 
-        {/* Impulse Ratio */}
         <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <span className="text-xs text-slate-400">Impulse Buy Ratio</span>
@@ -113,11 +105,10 @@ export default function Analytics() {
             </h3>
           </div>
           <p className="text-xs text-slate-500 mt-4">
-            Proportion of budget spent on unplanned items. Lower is better. Target is &lt; 10%.
+            Proportion of budget spent on unplanned items. Lower is better. Target is {"<"} 10%.
           </p>
         </div>
 
-        {/* Savings Multiplier */}
         <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <span className="text-xs text-slate-400">Total Savings Captured</span>
@@ -127,13 +118,9 @@ export default function Analytics() {
             Amount saved by opting for BOGOs, bulk packaging, or combo optimizations.
           </p>
         </div>
-
       </div>
 
-      {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
-        {/* Custom SVG Savings Area Graph */}
         <div className="glass-panel rounded-3xl p-6 shadow-glass flex flex-col justify-between">
           <div>
             <h4 className="text-md font-bold text-white flex items-center gap-2 mb-4">
@@ -149,62 +136,25 @@ export default function Analytics() {
           ) : (
             <div className="relative w-full h-[200px] flex items-center justify-center">
               <svg className="w-full h-full" viewBox={`0 0 ${width} ${height}`}>
-                {/* Horizontal grid lines */}
                 {[0, 0.5, 1].map((ratio, i) => {
                   const y = padding + ratio * chartHeight;
                   return (
-                    <line 
-                      key={i} 
-                      x1={padding} 
-                      y1={y} 
-                      x2={width - padding} 
-                      y2={y} 
-                      className="stroke-white/5" 
-                      strokeDasharray="4"
-                    />
+                    <line key={i} x1={padding} y1={y} x2={width - padding} y2={y} className="stroke-white/5" strokeDasharray="4" />
                   );
                 })}
-
-                {/* Gradient fill */}
                 <defs>
                   <linearGradient id="savingsGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.3" />
                     <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
                   </linearGradient>
                 </defs>
-
-                {/* Area under the line */}
                 <path d={areaPath} fill="url(#savingsGrad)" />
-
-                {/* The main line path */}
                 <path d={linePath} fill="none" className="stroke-cyan-400" strokeWidth="2.5" />
-
-                {/* Coordinate Dots */}
                 {pointsCoords.map((pt, idx) => (
                   <g key={idx}>
-                    <circle 
-                      cx={pt.x} 
-                      cy={pt.y} 
-                      r="4.5" 
-                      className="fill-cyan-400 stroke-darkBg" 
-                      strokeWidth="2" 
-                    />
-                    <text 
-                      x={pt.x} 
-                      y={pt.y - 10} 
-                      className="fill-cyan-400 font-bold text-[9px]" 
-                      textAnchor="middle"
-                    >
-                      ₹{pt.val}
-                    </text>
-                    <text 
-                      x={pt.x} 
-                      y={height - padding + 15} 
-                      className="fill-slate-500 text-[8px]" 
-                      textAnchor="middle"
-                    >
-                      {pt.label}
-                    </text>
+                    <circle cx={pt.x} cy={pt.y} r="4.5" className="fill-cyan-400 stroke-darkBg" strokeWidth="2" />
+                    <text x={pt.x} y={pt.y - 10} className="fill-cyan-400 font-bold text-[9px]" textAnchor="middle">₹{pt.val}</text>
+                    <text x={pt.x} y={height - padding + 15} className="fill-slate-500 text-[8px]" textAnchor="middle">{pt.label}</text>
                   </g>
                 ))}
               </svg>
@@ -212,7 +162,6 @@ export default function Analytics() {
           )}
         </div>
 
-        {/* Category breakdown bar graph */}
         <div className="glass-panel rounded-3xl p-6 shadow-glass flex flex-col justify-between">
           <div>
             <h4 className="text-md font-bold text-white flex items-center gap-2 mb-4">
@@ -234,36 +183,27 @@ export default function Analytics() {
                       <span className="text-slate-500 text-[10px] font-normal">({cat.percentage}%)</span>
                     </div>
                   </div>
-                  {/* Progress bar scale */}
                   <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full"
-                      style={{ width: `${cat.percentage}%` }}
-                    />
+                    <div className="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full" style={{ width: `${cat.percentage}%` }} />
                   </div>
                 </div>
               ))
             )}
           </div>
         </div>
-
       </div>
 
-      {/* Impulse details panel */}
       <div className="glass-panel rounded-3xl p-6 shadow-glass flex flex-col md:flex-row items-center gap-6 relative overflow-hidden">
         <div className="absolute top-[-50%] right-[-10%] w-[300px] h-[300px] rounded-full bg-violet-900/10 blur-[60px]" />
-        
         <div className="w-14 h-14 rounded-2xl bg-violet-950/20 text-violet-400 border border-violet-900/30 flex items-center justify-center flex-shrink-0 shadow-glass">
           <ShieldAlert className="w-7 h-7" />
         </div>
-        
         <div className="space-y-1 flex-1">
           <h4 className="text-md font-bold text-white">Impulse Spends Autopsy</h4>
           <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
             Unplanned purchases accounted for <strong>₹{stats.impulse_buy_spent}</strong> of your budget across completed sessions. Snacks & Beverages represent the largest impulse leak. Consider logging snack budgets 10% higher in your next session to stay inside target rings.
           </p>
         </div>
-
         <div className="flex items-center gap-6 border-t md:border-t-0 md:border-l border-white/5 pt-4 md:pt-0 md:pl-6">
           <div>
             <span className="text-[10px] uppercase font-bold text-slate-500 block">Impulse Count</span>
@@ -271,13 +211,10 @@ export default function Analytics() {
           </div>
           <div>
             <span className="text-[10px] uppercase font-bold text-slate-500 block">Average Leak</span>
-            <span className="text-2xl font-black text-white">
-              ₹{stats.total_sessions > 0 ? (stats.impulse_buy_spent / stats.total_sessions).toFixed(2) : 0}
-            </span>
+            <span className="text-2xl font-black text-white">₹{stats.total_sessions > 0 ? (stats.impulse_buy_spent / stats.total_sessions).toFixed(2) : 0}</span>
           </div>
         </div>
       </div>
-
     </div>
   );
 }

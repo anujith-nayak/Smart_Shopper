@@ -24,7 +24,7 @@ class ProductOption(ProductOptionBase):
     reason: str
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Session Items
 class SessionItemBase(BaseModel):
@@ -50,7 +50,7 @@ class SessionItem(SessionItemBase):
     options: List[ProductOption] = []
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Shopping Sessions
 class ShoppingSessionBase(BaseModel):
@@ -74,7 +74,7 @@ class ShoppingSession(ShoppingSessionBase):
     items: List[SessionItem] = []
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Combo Packs
 class ComboItemBase(BaseModel):
@@ -90,7 +90,7 @@ class ComboItem(ComboItemBase):
     combo_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class ComboPackBase(BaseModel):
     name: str
@@ -106,7 +106,7 @@ class ComboPack(ComboPackBase):
     items: List[ComboItem] = []
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Analytics / Insights Response Schemas
 class CategorySpend(BaseModel):

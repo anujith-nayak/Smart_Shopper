@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Trash2, ArrowRight, Play, ShoppingCart, Loader2, Sparkles } from 'lucide-react';
+import { API } from '../api';
 
 export default function Planner({ activeSession, setActiveSession, setCurrentPage }) {
   // Session Form states
@@ -28,8 +29,7 @@ export default function Planner({ activeSession, setActiveSession, setCurrentPag
   const fetchSessionItems = async () => {
     setLoadingItems(true);
     try {
-      const response = await fetch(`http://localhost:8000/api/sessions/${activeSession.id}`);
-      const data = await response.json();
+      const data = await API.getSession(activeSession.id);
       setItems(data.items || []);
     } catch (error) {
       console.error("Error fetching session items:", error);
@@ -44,15 +44,7 @@ export default function Planner({ activeSession, setActiveSession, setCurrentPag
     
     setIsCreatingSession(true);
     try {
-      const response = await fetch('http://localhost:8000/api/sessions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: sessionName,
-          budget: parseFloat(sessionBudget)
-        })
-      });
-      const data = await response.json();
+      const data = await API.createSession({ name: sessionName, budget: parseFloat(sessionBudget) });
       setActiveSession(data);
       setItems([]);
     } catch (error) {
@@ -68,19 +60,14 @@ export default function Planner({ activeSession, setActiveSession, setCurrentPag
 
     setIsAddingItem(true);
     try {
-      const response = await fetch(`http://localhost:8000/api/sessions/${activeSession.id}/items`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: itemName,
-          category: itemCategory,
-          planned_quantity: parseFloat(itemQty),
-          planned_unit: itemUnit,
-          planned_price: itemPrice ? parseFloat(itemPrice) : null,
-          is_unplanned: false
-        })
+      const newItem = await API.createItem(activeSession.id, {
+        name: itemName,
+        category: itemCategory,
+        planned_quantity: parseFloat(itemQty),
+        planned_unit: itemUnit,
+        planned_price: itemPrice ? parseFloat(itemPrice) : null,
+        is_unplanned: false
       });
-      const newItem = await response.json();
       setItems(prev => [...prev, newItem]);
       setItemName('');
       setItemQty('1');
@@ -94,7 +81,7 @@ export default function Planner({ activeSession, setActiveSession, setCurrentPag
 
   const handleDeleteItem = async (itemId) => {
     try {
-      await fetch(`http://localhost:8000/api/items/${itemId}`, { method: 'DELETE' });
+      await API.deleteItem(itemId);
       setItems(prev => prev.filter(item => item.id !== itemId));
     } catch (error) {
       console.error("Error deleting item:", error);
@@ -104,12 +91,7 @@ export default function Planner({ activeSession, setActiveSession, setCurrentPag
   const handleStartShopping = async () => {
     if (!activeSession) return;
     try {
-      const response = await fetch(`http://localhost:8000/api/sessions/${activeSession.id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: 'active' })
-      });
-      const updatedSession = await response.json();
+      const updatedSession = await API.updateSession(activeSession.id, { status: 'active' });
       setActiveSession(updatedSession);
       setCurrentPage('monitor');
     } catch (error) {

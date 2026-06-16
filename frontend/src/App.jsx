@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Sparkles, Bot, AlertCircle } from 'lucide-react';
 import FloatingNav from './components/FloatingNav';
 import AIAssistant from './components/AIAssistant';
+import { API } from './api';
 
 // Pages
 import Landing from './pages/Landing';
@@ -25,8 +26,7 @@ export default function App() {
 
   const fetchActiveSession = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/sessions');
-      const data = await response.json();
+      const data = await API.getSessions();
       // Find session that is active or planned
       const active = data.find(s => s.status === 'active' || s.status === 'planned');
       if (active) {

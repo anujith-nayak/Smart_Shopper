@@ -1,175 +1,167 @@
 # Smart Shopper
 
-> **Shop Smarter. Spend Better.**
+Smart Shopper is an AI-powered shopping intelligence app for planning purchases, comparing deals, tracking live shopping spend, and reviewing shopping analytics.
 
-Smart Shopper is an AI-powered shopping intelligence platform that helps users plan purchases, compare products, identify the best-value deals, track spending in real time, and understand shopping behavior through actionable insights.
+Built with React + Vite on the frontend and FastAPI + SQLite on the backend.
 
-Built with **React + Vite (frontend)** and **FastAPI + Python (backend)**.
+## Quick Start
 
----
+### Requirements
 
-## 🚀 Quick Start (Local Development)
+- Node.js 18+
+- Python 3.10+
+- Git
 
-### Prerequisites
+### One-Click Windows Start
 
-- **Node.js** v18+
-- **Python** 3.10+
-- **pip** (Python package manager)
+Double-click `start.bat` from the project root. It installs dependencies and starts both servers.
 
-### One-Click Start
+### Manual Start
 
-Just double-click `start.bat` — it installs everything and launches both servers.
-
-Or run manually:
+Backend:
 
 ```bash
-# Backend
 cd backend
 pip install -r requirements.txt
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
 
-# Frontend (separate terminal)
+Frontend:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Then open **http://localhost:5173** in your browser.
+Open `http://localhost:5173`.
 
-| Service        | URL                          |
-| -------------- | ---------------------------- |
-| Frontend (dev) | http://localhost:5173        |
-| Backend API    | http://localhost:8000        |
-| API Docs       | http://localhost:8000/docs   |
+| Service | URL |
+| --- | --- |
+| Frontend | `http://localhost:5173` |
+| Backend API | `http://localhost:8000` |
+| API Docs | `http://localhost:8000/docs` |
 
----
+## Environment Variables
 
-## 🏗️ Project Structure
-
-```
-Smart_Shopper/
-├── backend/              # FastAPI backend
-│   ├── app/
-│   │   ├── main.py       # API routes & server
-│   │   ├── database.py   # SQLite + SQLAlchemy setup
-│   │   ├── models.py     # DB models
-│   │   ├── schemas.py    # Pydantic schemas
-│   │   ├── crud.py       # Database operations
-│   │   └── ai_engine.py  # AI analysis engine
-│   └── requirements.txt
-├── frontend/             # React + Vite frontend
-│   ├── src/
-│   │   ├── pages/        # Page components
-│   │   ├── components/   # Reusable components
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
-├── start.bat             # One-click dev launch
-├── build.bat             # Production build
-└── README.md
-```
-
----
-
-## 🔨 Production Build
-
-Run `build.bat` (or manually):
+Copy the example files before configuring deployments:
 
 ```bash
-cd frontend
-npm install
-npm run build    # Outputs to frontend/dist/
+cp frontend/.env.example frontend/.env
+cp backend/.env.example backend/.env
 ```
 
-The built frontend (`frontend/dist/`) can be deployed to any static host (Netlify, Vercel, GitHub Pages, etc.).
+Frontend:
 
-For the backend:
+```env
+VITE_API_URL=http://localhost:8000
+```
+
+Backend:
+
+```env
+DATABASE_URL=sqlite:///./shopping.db
+ALLOWED_ORIGINS=http://localhost:5173
+```
+
+For production, set `VITE_API_URL` to your deployed backend URL and set `ALLOWED_ORIGINS` to your deployed frontend URL.
+
+## Useful Commands
+
+From the project root:
 
 ```bash
-cd backend
+npm run install:all
+npm run dev:frontend
+npm run build
+npm run preview
+npm run lint
+```
+
+Backend commands still run from `backend/`:
+
+```bash
 pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
----
+## Deploy
 
-## 🐳 Deployment Options
+### Option 1: Render Blueprint
 
-### Option 1: Simple (Manual)
+This repo includes `render.yaml`, so Render can create both services from the repository.
 
-1. **Frontend**: Run `npm run build` in `frontend/`, then deploy the `dist/` folder to Netlify, Vercel, or GitHub Pages.
-2. **Backend**: Deploy `backend/` to Render, Railway, or a VPS running `uvicorn`.
+1. Push this project to GitHub.
+2. In Render, choose **New > Blueprint**.
+3. Connect the GitHub repository.
+4. Set these environment variables:
+   - Frontend service: `VITE_API_URL=https://your-backend-service.onrender.com`
+   - Backend service: `ALLOWED_ORIGINS=https://your-frontend-service.onrender.com`
+5. Deploy both services.
 
-### Option 2: Full Stack (Render / Railway)
+### Option 2: Vercel or Netlify Frontend + Render Backend
 
-Both Render and Railway support monorepos. Point the build command to `frontend` and the run command to `backend`.
+Deploy backend from `backend/`:
 
-### Option 3: Docker (Coming Soon)
-
-A `Dockerfile` and `docker-compose.yml` will be added in a future update.
-
----
-
-## 📦 Git & GitHub
-
-This repo is already connected to:
-
-```
-origin  https://github.com/anujith-nayak/Smart_Shopper.git
+```bash
+pip install -r requirements.txt
+python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
-### Push to GitHub
+Deploy frontend from `frontend/`:
+
+```bash
+npm ci
+npm run build
+```
+
+Use `frontend/dist` as the publish directory and set `VITE_API_URL` to the backend URL.
+
+## Upload to GitHub
+
+If this is already connected to your GitHub repo:
 
 ```bash
 git add .
-git commit -m "Your commit message"
+git commit -m "Prepare project for deployment"
 git push origin main
 ```
 
-Or double-click `push.bat` to automate: add, commit, and push in one step.
+Or run `push.bat` on Windows.
 
----
+If you are creating a new GitHub repo:
 
-## 🧠 Core Features
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/Smart_Shopper.git
+git push -u origin main
+```
 
-| Feature                 | Description                                          |
-| ----------------------- | ---------------------------------------------------- |
-| Smart Shopping Planner  | Plan trips, set budgets, track items                 |
-| Product Comparison      | Compare price, quantity, offers, unit cost           |
-| Combo Optimizer         | Is the combo pack actually cheaper?                  |
-| Live Shopping Monitor   | Track spending in real-time during shopping          |
-| AI Insights Dashboard   | Spending breakdowns, savings trends, impulse alerts  |
-| Shopping History        | Complete shopping records with search & filter       |
-| AI Shopping Assistant   | AI-powered recommendations & deal analysis           |
+## Project Structure
 
----
+```text
+Smart_Shopper/
+├── backend/
+│   ├── app/
+│   ├── requirements.txt
+│   ├── Procfile
+│   └── runtime.txt
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+├── render.yaml
+├── package.json
+├── start.bat
+├── build.bat
+└── README.md
+```
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-| Layer      | Technology                      |
-| ---------- | ------------------------------- |
-| Frontend   | React, Vite, TailwindCSS, Framer Motion, Lucide Icons |
-| Backend    | FastAPI, Python, SQLAlchemy     |
-| Database   | SQLite (file-based)             |
-
----
-
-## ✨ Design
-
-Dark futuristic interface with glassmorphism UI, smooth animations, and AI-first experience. Inspired by Apple, Linear, Notion AI, and modern FinTech platforms.
-
----
-
-## 👤 Author
-
-**Anujith S Nayak**
-
-Computer Science Engineering Student — building intelligent products combining AI, data analysis, and modern UX.
-
----
-
-## 📄 License
-
-MIT
+- Frontend: React, Vite, Tailwind CSS, Framer Motion, Lucide React
+- Backend: FastAPI, SQLAlchemy, Pydantic
+- Database: SQLite by default, configurable with `DATABASE_URL`

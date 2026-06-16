@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, TrendingUp, ShieldAlert, Award, Plus, ArrowRight, Play, ShoppingBag, Loader2 } from 'lucide-react';
+import { API } from '../api';
 
 export default function Dashboard({ setCurrentPage, activeSession, setActiveSession }) {
   const [stats, setStats] = useState(null);
@@ -12,12 +13,10 @@ export default function Dashboard({ setCurrentPage, activeSession, setActiveSess
 
   const fetchStats = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/analytics/dashboard');
-      const data = await response.json();
+      const data = await API.getDashboardStats();
       setStats(data);
     } catch (error) {
       console.error("Error fetching dashboard stats:", error);
-      // Mock stats fallback
       setStats({
         total_sessions: 2,
         total_spent: 2290.0,
@@ -39,11 +38,9 @@ export default function Dashboard({ setCurrentPage, activeSession, setActiveSess
 
   const checkActiveSession = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/sessions');
-      const data = await response.json();
+      const data = await API.getSessions();
       const active = data.find(s => s.status === 'active' || s.status === 'planned');
       if (active) {
-        // If there's an active/planned session, set it
         setActiveSession(active);
       }
     } catch (error) {
